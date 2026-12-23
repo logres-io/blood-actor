@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Blood's output needs Clang 19, which this image has.
+    container: debian:trixie-slim
+    steps:
+      - name: Install Clang and Git
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates clang curl git libc6-dev lld
+      - uses: actions/checkout@v4
+      - name: Install Blood
+        run: |
+          version="$(sed -n 's/^ *toolchain: "\(.*\)"$/\1/p' workspace.blood)"
+          curl -fsSL -o /tmp/install.sh "https://raw.githubusercontent.com/anomalyco/blood/v${version}/tools/install/install.sh"
+          sh /tmp/install.sh --version "${version}"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - run: blood pkg fetch
+      - run: blood check
+      - run: blood test
