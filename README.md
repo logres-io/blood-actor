@@ -23,7 +23,27 @@ Dep {
 },
 ```
 
-You also need `sql`, and `sql.sqlite` or `sql.pg` for your database. Both come with Blood.
+You also need `sql`, and `sql.sqlite` or `sql.pg` for your database. All of them come with Blood, and
+Blood asks you to approve what the database packages use. In the same `package.blood`:
+
+```blood
+deps: [
+    // ...
+    Dep { name: "sql", source: .Blood, caps: [.Clock] },
+    // SQLite:
+    Dep { name: "sql.sqlite", source: .Blood, caps: [.Clock, .Fs, .Stdio] },
+    // or PostgreSQL:
+    Dep { name: "sql.pg", source: .Blood, caps: [.Clock, .Fs, .Net, .Random] },
+]
+grants: [
+    // SQLite:
+    Grant { via: ["sql.sqlite", "bsqlite"], caps: [.Clock, .Fs, .Stdio] },
+    // or PostgreSQL:
+    Grant { via: ["sql.pg", "pg"], caps: [.Clock, .Fs, .Net, .Random] },
+    Grant { via: ["sql.pg", "tls"], caps: [.Fs] },
+    Grant { via: ["sql.pg", "pg", "tls.io"], caps: [.Fs, .Net] },
+]
+```
 
 ## An order that waits for its payment
 
