@@ -13,7 +13,7 @@ Blood is a pre-alpha. This package is young too: do not trust it with anything y
 
 ## Add it to your project
 
-It needs Blood 0.0.20. Add it to `deps` in your `package.blood`, then run `blood pkg lock`:
+It needs Blood 0.0.22. Add it to `deps` in your `package.blood`, then run `blood pkg lock`:
 
 ```blood
 Dep {
