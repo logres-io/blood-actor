@@ -13,17 +13,17 @@ Blood is a pre-alpha. This package is young too: do not trust it with anything y
 
 ## Add it to your project
 
-It needs Blood 0.0.20. Add it to `deps` in your `package.blood`, with the commit you want as `rev`:
+It needs Blood 0.0.20. Add it to `deps` in your `package.blood`, then run `blood pkg lock`:
 
 ```blood
 Dep {
     name: "actor"
-    source: .Git { url: "https://github.com/logres-io/blood-actor", rev: "COMMIT", path: "actor" }
+    source: .Git { url: "https://github.com/logres-io/blood-actor", tag: "v0.1.0", path: "actor" }
     caps: [.Clock]
 },
 ```
 
-You also need `sql`, and `sql.sqlite` or `sql.postgres` for your database. Both come with Blood.
+You also need `sql`, and `sql.sqlite` or `sql.pg` for your database. Both come with Blood.
 
 ## An order that waits for its payment
 
